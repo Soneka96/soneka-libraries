@@ -29,7 +29,15 @@ export default defineConfig(
             '@typescript-eslint/no-non-null-assertion': 'error',
             // Dependencies are explicit fields that their constructor assigns.
             '@typescript-eslint/parameter-properties': 'error',
+            // Only the approved logger writes to the console.
+            'no-console': 'error',
         },
+    },
+    {
+        name: 'repository/logger',
+        // The logger is the one approved console boundary.
+        files: ['packages/foundation/src/diagnostics/console.logger.ts'],
+        rules: { 'no-console': 'off' },
     },
     {
         name: 'repository/tests',

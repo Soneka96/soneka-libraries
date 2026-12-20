@@ -43,7 +43,7 @@
 ## Constants and enums
 
 - Each package SHALL keep named constants in `src/constants/constants.ts` and enums in `src/constants/enums.ts`.
-- These files SHALL NOT import other package source.
+- These files MAY import the enums and error classes that they reference and SHALL NOT import other behavior.
 - Tests and tool configuration MAY declare locally owned constants.
 - Document every constant and enum member under [source documentation](source-documentation.md).
 - Domain value sets SHALL use enums.

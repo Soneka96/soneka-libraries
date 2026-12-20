@@ -16,6 +16,17 @@ The identities are candidates until the owner approves a registry scope.
 A package exists only when it owns an implemented capability.
 Do not create an empty package.
 
+## Foundation entry points
+
+| Entry point | Responsibility |
+| --- | --- |
+| `@soneka/foundation/localization` | Validates text catalogs and placeholders, and resolves allowed content overrides without changing the base catalog |
+| `@soneka/foundation/diagnostics` | Structured failure logging, kind-based error classification and safe unexpected-error reporting |
+
+Diagnostic contracts SHALL carry bounded, non-sensitive facts only.
+They SHALL NOT carry an error name, message or stack, a request body, a URL, a header or an identity.
+Classification SHALL read the kind of an error and never its text.
+
 ## Dependency direction
 
 - Foundation SHALL NOT depend on Theme, UI, React or an application.

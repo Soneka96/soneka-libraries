@@ -11,6 +11,7 @@ Generated files and necessary type-level constructs keep their required form.
 
 TypeScript is the language for all authored JavaScript-compatible code, including tests and tool configuration.
 Use only erasable syntax without enums, namespaces or parameter properties in files that Node runs by removing their types.
+Package source that `tsc` compiles MAY declare enums for domain value sets.
 Name the `.ts` file in relative imports and mark type-only imports.
 Do not add `tsx`, `ts-node` or another loader without approval.
 `eslint.config.mjs` stays JavaScript, because ESLint loads a TypeScript configuration only with an extra dependency.

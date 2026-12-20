@@ -8,9 +8,13 @@
         "node": ">=22.22.0"
     },
     "exports": {
-        ".": {
-            "types": "./dist/index.d.ts",
-            "default": "./dist/index.js"
+        "./localization": {
+            "types": "./dist/localization/index.d.ts",
+            "default": "./dist/localization/index.js"
+        },
+        "./diagnostics": {
+            "types": "./dist/diagnostics/index.d.ts",
+            "default": "./dist/diagnostics/index.js"
         }
     },
     "imports": {

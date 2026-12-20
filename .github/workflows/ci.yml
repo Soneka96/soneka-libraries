@@ -33,6 +33,9 @@ jobs:
                   cache-dependency-path: package-lock.json
 
             - name: Install locked dependencies
+              env:
+                  # No job commits, so the Git hook is not installed.
+                  HUSKY: '0'
               run: npm ci
 
             - name: Audit production dependencies

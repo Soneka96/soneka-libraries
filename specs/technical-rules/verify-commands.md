@@ -34,6 +34,12 @@ Install the packed archive into the consumer and run the consumer checks that co
 Local archive installation proves local integration only.
 It does not prove that CI or a deployment build can install the package.
 
+## Staged formatting
+
+Husky runs `lint-staged` before each commit.
+It formats staged files with Prettier, which includes import sorting, and keeps partially staged work intact.
+The hook SHALL NOT run builds, lint suites or test suites.
+
 ## CI
 
 The required CI status is `quality`.
