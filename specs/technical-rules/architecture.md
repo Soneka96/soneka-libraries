@@ -1,0 +1,37 @@
+# Package architecture
+
+Soneka Libraries is an npm workspace of independently versioned packages.
+Each package owns one reusable technical capability.
+Consuming applications own their business behavior, branding, content and deployment.
+
+## Packages
+
+| Package | Ownership | Runtime dependencies |
+| --- | --- | --- |
+| `@soneka/foundation` | Framework-independent technical capabilities such as catalog validation and diagnostics | None on Theme, UI, React or an application |
+| `@soneka/theme` | Semantic color contracts, theme definitions, style contracts and deterministic CSS generation | None on UI, React or an application |
+| `@soneka/ui` | React hooks and presentation components | React as a peer dependency, Foundation and Theme only when a component needs them |
+
+The identities are candidates until the owner approves a registry scope.
+A package exists only when it owns an implemented capability.
+Do not create an empty package.
+
+## Dependency direction
+
+- Foundation SHALL NOT depend on Theme, UI, React or an application.
+- Theme SHALL NOT depend on UI, React or an application.
+- UI MAY depend on Foundation and Theme when an implemented component requires them.
+- UI SHALL declare React as a peer dependency.
+- A router-specific capability SHALL live behind an explicit dependency boundary so that other UI consumers do not require the router.
+- Packages SHALL NOT import another package through internal paths.
+- Circular package dependencies SHALL NOT exist.
+
+## Retained by applications
+
+An application keeps:
+
+- Concrete brand definitions, palettes, artwork and fonts.
+- Concrete localization catalogs, supported languages and product wording.
+- Product routes, domain models, business validation and operational policy.
+- HTTP boundaries and framework integration.
+- Deployment configuration.

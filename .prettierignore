@@ -1,0 +1,14 @@
+node_modules
+
+# Build output is generated.
+dist
+
+# Documentation is not formatted.
+*.md
+
+# Local agent worktrees and plans hold separate material.
+.claude/worktrees
+.step-build
+
+# npm owns the lockfile format.
+package-lock.json
