@@ -27,7 +27,8 @@ export class CatalogValidator {
                 throw new Error(`Catalog text "${path}" has an unmatched brace.`);
             }
             const found: string[] = Array.from(text.matchAll(CATALOG_PLACEHOLDER_PATTERN), (match) => String(match[1]));
-            const declared: readonly string[] = placeholders[path] ?? [];
+            const declared: readonly string[] =
+                (Object.hasOwn(placeholders, path) ? placeholders[path] : undefined) ?? [];
             if (CatalogValidator.describeNames(found) !== CatalogValidator.describeNames(declared)) {
                 throw new Error(`Catalog text "${path}" does not hold its declared placeholders.`);
             }

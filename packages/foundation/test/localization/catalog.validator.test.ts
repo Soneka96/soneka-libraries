@@ -64,6 +64,33 @@ describe('Method assertValid() behaves correctly', () => {
         ).toThrow('Catalog text "greeting" does not hold its declared placeholders.');
     });
 
+    it.each(['constructor', 'toString', '__proto__'])(
+        'Method assertValid() accepts a text named "%s" that declares no placeholders',
+        (name) => {
+            const catalog: Record<string, unknown> = JSON.parse(`{ "${name}": "Plain text" }`) as Record<
+                string,
+                unknown
+            >;
+
+            expect(() => CatalogValidator.assertValid({ catalog, placeholders: {} })).not.toThrow();
+        },
+    );
+
+    it('Method assertValid() accepts a text named "toString" that holds its own declared placeholder', () => {
+        expect(() =>
+            CatalogValidator.assertValid({
+                catalog: { toString: 'Hello {name}' },
+                placeholders: { toString: ['name'] },
+            }),
+        ).not.toThrow();
+    });
+
+    it('Method assertValid() throws when a text named "toString" holds a placeholder that is not declared', () => {
+        expect(() => CatalogValidator.assertValid({ catalog: { toString: 'Hello {name}' }, placeholders: {} })).toThrow(
+            'Catalog text "toString" does not hold its declared placeholders.',
+        );
+    });
+
     it('Method assertValid() throws when placeholders are declared for a missing text', () => {
         const { catalog, placeholders } = setup();
 

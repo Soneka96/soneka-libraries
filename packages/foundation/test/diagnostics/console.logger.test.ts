@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+import { afterEach, describe, expect, expectTypeOf, it, vi, type MockInstance } from 'vitest';
 
 import { ErrorClassification, LogOutcome } from '#src/constants/enums';
 import { ConsoleLogger } from '#src/diagnostics/console.logger';
 import { ErrorLogEntry } from '#src/diagnostics/error-log-entry.value-object';
+import type { ILogger } from '#src/diagnostics/i_logger';
 
 /** Correlation identifier of the logged entries. */
 const CORRELATION_ID: string = '00000000-0000-4000-8000-000000000000';
@@ -45,5 +46,20 @@ describe('Method error() behaves correctly', () => {
         new ConsoleLogger().error(Object.assign(buildEntry(), { email: 'owner@example.test' }));
 
         expect(String(consoleErrorSpy.mock.calls[0]?.[0])).not.toContain('owner@example.test');
+    });
+
+    it('Method error() implements the logger contract and accepts an entry of only the bounded fields', () => {
+        expectTypeOf<ConsoleLogger>().toExtend<ILogger>();
+        expectTypeOf<{ error(entry: string): void }>().not.toExtend<ILogger>();
+        expectTypeOf(ErrorLogEntry).constructorParameters.toEqualTypeOf<
+            [
+                {
+                    operation: string;
+                    outcome: LogOutcome;
+                    correlationId: string;
+                    errorClassification: ErrorClassification;
+                },
+            ]
+        >();
     });
 });

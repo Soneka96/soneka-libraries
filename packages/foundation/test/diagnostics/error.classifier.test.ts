@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { ErrorClassification } from '#src/constants/enums';
 import { ErrorClassifier } from '#src/diagnostics/error.classifier';
@@ -43,5 +43,11 @@ describe('Method classify() behaves correctly', () => {
         error.name = 'RangeError';
 
         expect(ErrorClassifier.classify(error)).toBe(ErrorClassification.Error);
+    });
+
+    it('Method classify() accepts only an Error, never another thrown value', () => {
+        expectTypeOf(ErrorClassifier.classify).toBeCallableWith(new Error());
+        // @ts-expect-error A thrown value that is not an Error needs the NonErrorThrownError stand-in.
+        expectTypeOf(ErrorClassifier.classify).toBeCallableWith('private text');
     });
 });

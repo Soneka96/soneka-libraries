@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { CatalogResolver } from '#src/localization/catalog.resolver';
 
@@ -131,5 +131,11 @@ describe('Method resolve() behaves correctly', () => {
                 overrides: { hero: { missing: 'New text' } },
             }),
         ).toThrow('Content override "hero.missing" has no base text.');
+    });
+
+    it('Method resolve() returns the type of the base catalog and accepts only an object as a catalog', () => {
+        expectTypeOf(CatalogResolver.resolve<SyntheticCatalog>).returns.toEqualTypeOf<SyntheticCatalog>();
+        // @ts-expect-error A catalog must be an object, never a text.
+        expectTypeOf(CatalogResolver.resolve<string>).toBeFunction();
     });
 });
