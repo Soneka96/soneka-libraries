@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { ThemeBrightness } from '#src/constants/enums';
 import type { ThemeDefinition } from '#src/contracts/theme-definition.interface';
+import type { ThemeTokens } from '#src/contracts/theme-tokens.interface';
 import type { ThemeDecorationPreset } from '#src/style/theme-decoration-preset';
 import type { ThemeStylePreset } from '#src/style/theme-style-preset.interface';
 import type { ThemeSurfaceTone } from '#src/style/theme-surface-tone.interface';
@@ -688,5 +689,143 @@ describe('Method build() behaves correctly', () => {
         expect(variables.get('--text-display-large')).toBe('italic 900 9rem/2 Synthetic Serif');
         expect(variables.get('--text-transform-display-large')).toBe('uppercase');
         expect(variables.has('--text-transform-headline-large')).toBe(false);
+    });
+
+    it.each(['color', 'integration-brand-fill', '-integration', '--', '--a: red; --b'])(
+        'Method build() throws when the fixed variable "%s" is not a custom property name',
+        (name) => {
+            /** Builds a theme with a fixed variable that would override an ordinary property. */
+            const build = (): string => ThemeStylesheetFactory.build({ ...setup(), fixedVariables: { [name]: 'red' } });
+
+            expect(build).toThrow(`Theme fixed variable "${name}" is not a custom property name.`);
+        },
+    );
+
+    it('Method build() throws when the compact width is blank and a slot sets compact values', () => {
+        const decoration: ThemeDecorationPreset<TestSlot> = {
+            ...noDecoration,
+            closing: {
+                layers: [{ image: 'url(wide.svg)', position: 'top', size: '3rem', repeat: 'no-repeat' }],
+                opacity: '1',
+                compact: {
+                    layers: [{ image: 'url(narrow.svg)', position: 'bottom', size: '1rem', repeat: 'no-repeat' }],
+                    opacity: '0.2',
+                },
+            },
+        };
+
+        /** Builds a theme whose compact rules have no width to apply at. */
+        const build = (): string => ThemeStylesheetFactory.build({ ...setup(), decoration, compactMaxWidth: ' ' });
+
+        expect(build).toThrow('Theme compact width is blank.');
+    });
+
+    it('Method build() returns no compact media rule and no error when the compact width is blank but unused', () => {
+        const css: string = ThemeStylesheetFactory.build({ ...setup(), compactMaxWidth: '' });
+
+        expect(css).not.toContain('@media');
+    });
+
+    it.each(['../served.woff2', "served'.woff2", 'fonts/served.woff2', 'served.woff', 'served.woff2)'])(
+        'Method build() throws when the font file "%s" is not a plain WOFF2 file name',
+        (file) => {
+            const { definition, preset, decoration, compactMaxWidth } = setup();
+            const fontFaces: ThemeStylePreset['fontFaces'] = [
+                {
+                    family: '"Served"',
+                    file,
+                    weight: '400',
+                    style: 'normal',
+                    isCritical: true,
+                    fallbackFamily: '"Served Fallback"',
+                    fallbackFaces: [],
+                },
+            ];
+
+            /** Builds a theme whose font file could leave the fonts folder or the url. */
+            const build = (): string =>
+                ThemeStylesheetFactory.build({
+                    definition,
+                    preset: { ...preset, fontFaces },
+                    decoration,
+                    compactMaxWidth,
+                });
+
+            expect(build).toThrow(`Theme font file "${file}" is not a plain WOFF2 file name.`);
+        },
+    );
+
+    it.each(['Installed"; src: url(x)', 'Installed\\', 'Installed\nFace', 'Installed\rFace', 'Installed\fFace'])(
+        'Method build() throws when the installed font name %j cannot be quoted',
+        (localName) => {
+            const { definition, preset, decoration, compactMaxWidth } = setup();
+            const fontFaces: ThemeStylePreset['fontFaces'] = [
+                {
+                    family: '"Served"',
+                    file: 'served.woff2',
+                    weight: '400',
+                    style: 'normal',
+                    isCritical: true,
+                    fallbackFamily: '"Served Fallback"',
+                    fallbackFaces: [
+                        {
+                            localName,
+                            weight: '400',
+                            sizeAdjust: '100%',
+                            ascentOverride: '100%',
+                            descentOverride: '25%',
+                            lineGapOverride: '0%',
+                        },
+                    ],
+                },
+            ];
+
+            /** Builds a theme whose installed font name would end its quotes early. */
+            const build = (): string =>
+                ThemeStylesheetFactory.build({
+                    definition,
+                    preset: { ...preset, fontFaces },
+                    decoration,
+                    compactMaxWidth,
+                });
+
+            expect(build).toThrow(`Theme installed font name ${JSON.stringify(localName)} cannot be quoted.`);
+        },
+    );
+
+    it('Method build() throws when the compact width is blank and an edge sets compact height', () => {
+        const decoration: ThemeDecorationPreset<TestSlot> = {
+            ...noDecoration,
+            edges: {
+                opening: { shape: 'url(edge.svg)', height: '3rem', compactHeight: '1rem' },
+                closing: null,
+                footer: null,
+            },
+        };
+
+        /** Builds a theme whose compact edges have no width to apply at. */
+        const build = (): string => ThemeStylesheetFactory.build({ ...setup(), decoration, compactMaxWidth: '' });
+
+        expect(build).toThrow('Theme compact width is blank.');
+    });
+
+    it('Method build() requires every semantic role, a brightness and a decision for every named slot', () => {
+        expectTypeOf<Required<ThemeTokens>>().toEqualTypeOf<ThemeTokens>();
+        expectTypeOf<ThemeDefinition['brightness']>().toEqualTypeOf<ThemeBrightness>();
+        // @ts-expect-error A named slot without a decision leaves the compiler to report it.
+        const missingSlot: ThemeDecorationPreset<'header' | 'footer'> = { header: null, edges: noDecoration.edges };
+        // @ts-expect-error A brightness is one of the two ThemeBrightness values.
+        const unsupportedBrightness: ThemeDefinition = { brightness: 'dim', colors: buildThemeTokens() };
+
+        expect([missingSlot, unsupportedBrightness]).toHaveLength(2);
+    });
+
+    it('Method build() infers its slots from the decoration so that a stray slot name is rejected', () => {
+        const { definition, preset, compactMaxWidth } = setup();
+        const decoration: ThemeDecorationPreset<'header'> = { header: null, edges: noDecoration.edges };
+
+        ThemeStylesheetFactory.build({ definition, preset, decoration, compactMaxWidth });
+        // @ts-expect-error The slot is fixed by the first decoration, so a different set of slots is rejected.
+        ThemeStylesheetFactory.build<'footer'>({ definition, preset, decoration, compactMaxWidth });
     });
 });

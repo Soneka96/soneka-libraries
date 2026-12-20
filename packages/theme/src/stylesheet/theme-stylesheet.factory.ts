@@ -1,4 +1,9 @@
-import { CSS_CAMEL_CASE_BOUNDARY_PATTERN } from '#src/constants/constants';
+import {
+    CSS_CAMEL_CASE_BOUNDARY_PATTERN,
+    CSS_CUSTOM_PROPERTY_NAME_PATTERN,
+    CSS_UNQUOTABLE_CHARACTER_PATTERN,
+    WOFF2_FILE_NAME_PATTERN,
+} from '#src/constants/constants';
 import { ThemeBrightness } from '#src/constants/enums';
 import type { ThemeDefinition } from '#src/contracts/theme-definition.interface';
 import type { ThemeTokens } from '#src/contracts/theme-tokens.interface';
@@ -24,7 +29,8 @@ export class ThemeStylesheetFactory {
      * its compact values. Stylesheet media queries of the application repeat the same width.
      * @param params.fixedVariables - Custom properties that no theme or preset changes, such as the fixed colors of
      * third-party integrations, written to the root rule after the generated ones.
-     * @throws If any value of the theme is blank.
+     * @throws If any value of the theme is blank, a fixed variable is not named like a custom property, a font file
+     * is not a plain WOFF2 file name, an installed font name cannot be quoted, or compact rules have no width.
      */
     public static build<Slot extends string>({
         definition,
@@ -39,6 +45,11 @@ export class ThemeStylesheetFactory {
         compactMaxWidth: string;
         fixedVariables?: Readonly<Record<string, string>>;
     }): string {
+        for (const name of Object.keys(fixedVariables)) {
+            if (!CSS_CUSTOM_PROPERTY_NAME_PATTERN.test(name)) {
+                throw new Error(`Theme fixed variable "${name}" is not a custom property name.`);
+            }
+        }
         const rootBlock: string = ThemeStylesheetFactory.renderRule({
             selector: ':root',
             declarations: {
@@ -54,6 +65,9 @@ export class ThemeStylesheetFactory {
             ...ThemeStylesheetFactory.buildCompactDecorationRules(decoration),
             ...ThemeStylesheetFactory.buildEdgeRules({ edges: decoration.edges, isCompact: true }),
         ];
+        if (compactRules.length > 0 && compactMaxWidth.trim() === '') {
+            throw new Error('Theme compact width is blank.');
+        }
         const compactBlocks: string[] =
             compactRules.length === 0
                 ? []
@@ -79,7 +93,7 @@ export class ThemeStylesheetFactory {
                 selector: '@font-face',
                 declarations: {
                     'font-family': family,
-                    src: file.trim() === '' ? '' : `url('./fonts/${file}') format('woff2')`,
+                    src: ThemeStylesheetFactory.buildFontFileSource(file),
                     'font-weight': weight,
                     'font-style': style,
                     'font-display': 'swap',
@@ -90,7 +104,7 @@ export class ThemeStylesheetFactory {
                     selector: '@font-face',
                     declarations: {
                         'font-family': fallbackFamily,
-                        src: fallback.localName.trim() === '' ? '' : `local("${fallback.localName}")`,
+                        src: ThemeStylesheetFactory.buildInstalledFontSource(fallback.localName),
                         'font-weight': fallback.weight,
                         'font-style': style,
                         'size-adjust': fallback.sizeAdjust,
@@ -368,5 +382,25 @@ export class ThemeStylesheetFactory {
         const resolved: [string, ThemeDecoration | null][] = Object.entries(slots);
 
         return resolved.filter((entry): entry is [string, ThemeDecoration] => entry[1] !== null);
+    }
+
+    /** Names the served file of a font face. A blank file stays blank, which the rule then rejects, and any other must be a plain WOFF2 file name. */
+    private static buildFontFileSource(file: string): string {
+        if (file.trim() === '') return '';
+        if (!WOFF2_FILE_NAME_PATTERN.test(file)) {
+            throw new Error(`Theme font file "${file}" is not a plain WOFF2 file name.`);
+        }
+
+        return `url('./fonts/${file}') format('woff2')`;
+    }
+
+    /** Names the installed face that a fallback face resizes. A blank name stays blank, which the rule then rejects, and any other must be quotable. */
+    private static buildInstalledFontSource(localName: string): string {
+        if (localName.trim() === '') return '';
+        if (CSS_UNQUOTABLE_CHARACTER_PATTERN.test(localName)) {
+            throw new Error(`Theme installed font name ${JSON.stringify(localName)} cannot be quoted.`);
+        }
+
+        return `local("${localName}")`;
     }
 }
