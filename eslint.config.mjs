@@ -29,6 +29,8 @@ export default defineConfig(
             '@typescript-eslint/no-non-null-assertion': 'error',
             // Dependencies are explicit fields that their constructor assigns.
             '@typescript-eslint/parameter-properties': 'error',
+            // A leading underscore marks a binding that is unused on purpose.
+            '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^_', argsIgnorePattern: '^_' }],
             // Only the approved logger writes to the console.
             'no-console': 'error',
         },

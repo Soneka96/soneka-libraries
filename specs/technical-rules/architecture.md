@@ -32,6 +32,8 @@ Classification SHALL read the kind of an error and never its text.
 | Entry point | Responsibility |
 | --- | --- |
 | `@soneka/theme/contracts` | The 55-role semantic color contract `ThemeTokens`, `ThemeDefinition` and `ThemeBrightness` |
+| `@soneka/theme/style` | Typography, spacing, geometry, surface tone, font face, motion, decoration and edge contracts, and the decoration slots that an application names |
+| `@soneka/theme/stylesheet` | `ThemeStylesheetFactory`, which renders a definition, a style preset and a decoration preset to deterministic semantic CSS |
 | `@soneka/theme/contrast` | WCAG contrast measurement of the CSS color forms that semantic roles use |
 
 A theme definition maps every role to a color and states its brightness.

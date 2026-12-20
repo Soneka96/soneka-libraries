@@ -1,7 +1,7 @@
 {
     "name": "@soneka/theme",
     "version": "0.1.0",
-    "description": "Semantic theme contracts and color contrast verification for independently branded applications.",
+    "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation and color contrast verification for independently branded applications.",
     "type": "module",
     "sideEffects": false,
     "engines": {
@@ -15,6 +15,14 @@
         "./contrast": {
             "types": "./dist/contrast/index.d.ts",
             "default": "./dist/contrast/index.js"
+        },
+        "./style": {
+            "types": "./dist/style/index.d.ts",
+            "default": "./dist/style/index.js"
+        },
+        "./stylesheet": {
+            "types": "./dist/stylesheet/index.d.ts",
+            "default": "./dist/stylesheet/index.js"
         }
     },
     "imports": {
