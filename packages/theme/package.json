@@ -1,7 +1,7 @@
 {
     "name": "@soneka/theme",
     "version": "0.1.0",
-    "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation and color contrast verification for independently branded applications.",
+    "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation, shared component recipes and color contrast verification for independently branded applications.",
     "type": "module",
     "sideEffects": false,
     "engines": {
@@ -23,7 +23,8 @@
         "./stylesheet": {
             "types": "./dist/stylesheet/index.d.ts",
             "default": "./dist/stylesheet/index.js"
-        }
+        },
+        "./recipes.css": "./dist/recipes.css"
     },
     "imports": {
         "#src/*": {
@@ -36,6 +37,7 @@
     ],
     "scripts": {
         "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-        "build": "tsc --project tsconfig.build.json"
+        "build": "tsc --project tsconfig.build.json",
+        "postbuild": "node --eval \"require('node:fs').copyFileSync('src/recipes/theme-recipes.css', 'dist/recipes.css')\""
     }
 }
