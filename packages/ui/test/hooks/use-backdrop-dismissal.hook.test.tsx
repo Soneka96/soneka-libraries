@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { JSX } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi, type Mock } from 'vitest';
 
 import { useBackdropDismissal, type BackdropDismissal } from '#src/hooks/use-backdrop-dismissal.hook';
 import { DialogElementStub } from '#testing/dialog-element.stub';
@@ -95,5 +95,18 @@ describe('Function useBackdropDismissal() behaves correctly', () => {
         fireEvent.click(dialog, OUTSIDE);
 
         expect(dialog.open).toBe(true);
+    });
+
+    it('Function useBackdropDismissal() returns handlers that only a dialog element can take', () => {
+        const backdropDismissal: BackdropDismissal = { onPointerDown: () => {}, onClick: () => {} };
+
+        expectTypeOf(useBackdropDismissal).returns.toEqualTypeOf<BackdropDismissal>();
+        expectTypeOf<BackdropDismissal>().toHaveProperty('onClick').toBeFunction();
+        // @ts-expect-error The handlers close a dialog, so they do not fit a div.
+        const notADialog: JSX.Element = <div {...backdropDismissal} />;
+        // @ts-expect-error A returned handler is not replaced by the caller.
+        backdropDismissal.onClick = () => {};
+
+        expect(notADialog).toBeDefined();
     });
 });

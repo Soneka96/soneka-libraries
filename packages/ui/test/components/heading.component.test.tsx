@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import type { JSX } from 'react';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { Heading } from '#src/components/heading.component.tsx';
+import { Heading, type HeadingProps } from '#src/components/heading.component.tsx';
 
 describe('Function Heading() behaves correctly', () => {
     it.each([1, 2, 3] as const)('Function Heading() renders a heading element of level %s', (level) => {
@@ -25,5 +26,16 @@ describe('Function Heading() behaves correctly', () => {
         render(<Heading level={3}>Preview</Heading>);
 
         expect(screen.getByRole('heading', { name: 'Preview' }).hasAttribute('id')).toBe(false);
+    });
+
+    it('Function Heading() accepts only the supported levels and an id that may be absent', () => {
+        expectTypeOf<HeadingProps['level']>().toEqualTypeOf<1 | 2 | 3>();
+        expectTypeOf<{ children: string; level: 1; id: undefined }>().toExtend<HeadingProps>();
+        // @ts-expect-error Level 4 has no tag or text style.
+        const unsupportedLevel: JSX.Element = <Heading level={4}>Preview</Heading>;
+        // @ts-expect-error A heading needs a level.
+        const missingLevel: JSX.Element = <Heading>Preview</Heading>;
+
+        expect([unsupportedLevel, missingLevel]).toHaveLength(2);
     });
 });

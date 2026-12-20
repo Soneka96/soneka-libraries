@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import type { JSX } from 'react';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { Container } from '#src/components/container.component.tsx';
+import { Container, type ContainerProps } from '#src/components/container.component.tsx';
 
 /** Renders a container of one width tier and returns the class list of its element. */
 function readClasses({ width }: { width?: 'narrow' | 'standard' | 'wide' }): string {
@@ -30,5 +31,15 @@ describe('Function Container() behaves correctly', () => {
         const tiers: string[] = (['narrow', 'standard', 'wide'] as const).map((width) => readClasses({ width }));
 
         expect(new Set(tiers).size).toBe(3);
+    });
+
+    it('Function Container() accepts only a supported width tier, or none, and requires its children', () => {
+        expectTypeOf<{ children: string; width: undefined }>().toExtend<ContainerProps>();
+        // @ts-expect-error A width outside the three tiers has no class.
+        const unsupportedWidth: JSX.Element = <Container width="huge">content</Container>;
+        // @ts-expect-error A container without content is a mistake.
+        const missingChildren: JSX.Element = <Container />;
+
+        expect([unsupportedWidth, missingChildren]).toHaveLength(2);
     });
 });

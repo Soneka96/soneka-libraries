@@ -3,9 +3,9 @@ import { useRef, type MouseEvent, type PointerEvent, type RefObject } from 'reac
 /** Handlers that a dismissible native modal dialog spreads onto its element. */
 export interface BackdropDismissal {
     /** Notes whether a press starts on the backdrop. */
-    onPointerDown: (event: PointerEvent<HTMLDialogElement>) => void;
+    readonly onPointerDown: (event: PointerEvent<HTMLDialogElement>) => void;
     /** Closes the dialog when a press that started on the backdrop also ends there. */
-    onClick: (event: MouseEvent<HTMLDialogElement>) => void;
+    readonly onClick: (event: MouseEvent<HTMLDialogElement>) => void;
 }
 
 /**

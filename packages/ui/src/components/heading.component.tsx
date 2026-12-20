@@ -8,8 +8,8 @@ import styles from './heading.module.css';
 export interface HeadingProps {
     /** Text of the heading. */
     children: ReactNode;
-    /** Anchor of the heading, when another element refers to it. */
-    id?: string;
+    /** Anchor of the heading, when another element refers to it. Absent or `undefined` sets none. */
+    id?: string | undefined;
     /** Semantic heading level. Determines the rendered tag. */
     level: keyof typeof HEADING_LEVEL_TAGS;
 }

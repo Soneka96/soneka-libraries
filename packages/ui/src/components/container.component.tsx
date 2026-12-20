@@ -6,8 +6,8 @@ import styles from './container.module.css';
 export interface ContainerProps {
     /** Content held to the page width. */
     children: ReactNode;
-    /** Max-width tier. Defaults to `"standard"`. */
-    width?: 'narrow' | 'standard' | 'wide';
+    /** Max-width tier. Absent or `undefined` takes `"standard"`. */
+    width?: 'narrow' | 'standard' | 'wide' | undefined;
 }
 
 /**
