@@ -45,6 +45,7 @@ A theme package SHALL NOT contain a brand palette, a concrete theme or a website
 | Entry point | Responsibility |
 | --- | --- |
 | `@soneka/ui/hooks` | Media query observation, document scroll locking and modal backdrop dismissal |
+| `@soneka/ui/components` | `Container`, the page width tiers, and `Heading`, one semantic heading level with its shared text style |
 
 A component or hook SHALL NOT depend on a router.
 A capability that needs a router, such as focus after navigation, belongs to the application until an explicit router boundary exists.

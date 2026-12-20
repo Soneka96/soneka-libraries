@@ -3,7 +3,9 @@
     "version": "0.1.0",
     "description": "Accessible React hooks and components for maintainable applications.",
     "type": "module",
-    "sideEffects": false,
+    "sideEffects": [
+        "**/*.css"
+    ],
     "engines": {
         "node": ">=22.22.0"
     },
@@ -11,9 +13,17 @@
         "./hooks": {
             "types": "./dist/hooks/index.d.ts",
             "default": "./dist/hooks/index.js"
+        },
+        "./components": {
+            "types": "./dist/components/index.d.ts",
+            "default": "./dist/components/index.js"
         }
     },
     "imports": {
+        "#src/*.tsx": {
+            "source": "./src/*.tsx",
+            "default": "./dist/*.js"
+        },
         "#src/*": {
             "source": "./src/*.ts",
             "default": "./dist/*.js"
@@ -27,7 +37,8 @@
     ],
     "scripts": {
         "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-        "build": "tsc --project tsconfig.build.json"
+        "build": "tsc --project tsconfig.build.json",
+        "postbuild": "node --eval \"const fs = require('node:fs'); fs.cpSync('src', 'dist', { recursive: true, filter: (path) => !fs.statSync(path).isFile() || path.endsWith('.module.css') })\""
     },
     "peerDependencies": {
         "react": "^19.0.0",

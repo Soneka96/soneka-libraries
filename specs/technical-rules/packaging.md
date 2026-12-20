@@ -34,6 +34,14 @@ A package SHALL NOT ship tests, build configuration or source maps that referenc
 - `npm pack` SHALL list the expected contents.
 - The packed artifact SHALL install into a clean directory and resolve each public export and declaration.
 
+## CSS Modules
+
+A component package SHALL ship each CSS Module beside its compiled component, with the same relative path.
+The package SHALL list `**/*.css` in `sideEffects` so that a bundler keeps the stylesheet.
+A consumer SHALL bundle the package with a tool that loads CSS Modules.
+A Vite consumer SHALL list the package in `ssr.noExternal` and, for tests, in `test.server.deps.inline`.
+A component SHALL style itself only with the semantic custom properties that `@soneka/theme` generates.
+
 ## Consumer integration
 
 - A consumer installs a package by exact version.

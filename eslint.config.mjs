@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -39,7 +40,7 @@ export default defineConfig(
     {
         name: 'ui/react-hooks',
         files: ['packages/ui/**/*.{ts,tsx}'],
-        extends: [reactHooks.configs.flat.recommended],
+        extends: [reactHooks.configs.flat.recommended, jsxA11y.flatConfigs.recommended],
     },
     {
         name: 'repository/logger',
