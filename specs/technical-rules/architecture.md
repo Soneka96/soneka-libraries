@@ -27,6 +27,16 @@ Diagnostic contracts SHALL carry bounded, non-sensitive facts only.
 They SHALL NOT carry an error name, message or stack, a request body, a URL, a header or an identity.
 Classification SHALL read the kind of an error and never its text.
 
+## Theme entry points
+
+| Entry point | Responsibility |
+| --- | --- |
+| `@soneka/theme/contracts` | The 55-role semantic color contract `ThemeTokens`, `ThemeDefinition` and `ThemeBrightness` |
+| `@soneka/theme/contrast` | WCAG contrast measurement of the CSS color forms that semantic roles use |
+
+A theme definition maps every role to a color and states its brightness.
+A theme package SHALL NOT contain a brand palette, a concrete theme or a website preset.
+
 ## Dependency direction
 
 - Foundation SHALL NOT depend on Theme, UI, React or an application.

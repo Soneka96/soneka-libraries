@@ -1,0 +1,33 @@
+{
+    "name": "@soneka/theme",
+    "version": "0.1.0",
+    "description": "Semantic theme contracts and color contrast verification for independently branded applications.",
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": ">=22.22.0"
+    },
+    "exports": {
+        "./contracts": {
+            "types": "./dist/contracts/index.d.ts",
+            "default": "./dist/contracts/index.js"
+        },
+        "./contrast": {
+            "types": "./dist/contrast/index.d.ts",
+            "default": "./dist/contrast/index.js"
+        }
+    },
+    "imports": {
+        "#src/*": {
+            "source": "./src/*.ts",
+            "default": "./dist/*.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+        "build": "tsc --project tsconfig.build.json"
+    }
+}
