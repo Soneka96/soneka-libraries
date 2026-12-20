@@ -1,0 +1,49 @@
+{
+    "name": "@soneka/ui",
+    "version": "0.1.0",
+    "description": "Accessible React hooks and components for maintainable applications.",
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": ">=22.22.0"
+    },
+    "exports": {
+        "./hooks": {
+            "types": "./dist/hooks/index.d.ts",
+            "default": "./dist/hooks/index.js"
+        }
+    },
+    "imports": {
+        "#src/*": {
+            "source": "./src/*.ts",
+            "default": "./dist/*.js"
+        },
+        "#testing/*": {
+            "source": "./test/support/*.ts"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+        "build": "tsc --project tsconfig.build.json"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0",
+        "@types/react": "^19.0.0"
+    },
+    "peerDependenciesMeta": {
+        "@types/react": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "jsdom": "^29.1.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+    }
+}

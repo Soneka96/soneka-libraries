@@ -43,6 +43,18 @@ Keep factories, accessors and public methods in separate sections.
 
 Contract order and framework requirements take precedence over cosmetic order.
 
+## React functions
+
+1. Hooks and dependencies.
+2. Local state and references.
+3. Derived values.
+4. Event handlers.
+5. Lifecycle effects.
+6. Rendered JSX.
+
+Preserve hook execution and behavior-dependent order.
+Do not convert simple expressions into handlers solely to satisfy ordering.
+
 ## Test files
 
 - Place local mocks, fixture builders and setup before their consuming groups.

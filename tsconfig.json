@@ -1,7 +1,16 @@
 {
     "extends": "./tsconfig.base.json",
     "compilerOptions": {
-        "noEmit": true
+        "noEmit": true,
+        "lib": ["ES2023", "DOM", "DOM.Iterable"],
+        "jsx": "react-jsx"
     },
-    "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "*.config.ts"]
+    "include": [
+        "packages/*/src/**/*.ts",
+        "packages/*/src/**/*.tsx",
+        "packages/*/test/**/*.ts",
+        "packages/*/test/**/*.tsx",
+        "*.config.ts",
+        "vitest.setup.ts"
+    ]
 }

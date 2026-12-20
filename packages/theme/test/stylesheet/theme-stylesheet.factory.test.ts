@@ -7,9 +7,8 @@ import type { ThemeStylePreset } from '#src/style/theme-style-preset.interface';
 import type { ThemeSurfaceTone } from '#src/style/theme-surface-tone.interface';
 import type { ThemeTextStyle } from '#src/style/theme-text-style.interface';
 import { ThemeStylesheetFactory } from '#src/stylesheet/theme-stylesheet.factory';
-
-import { buildSurfaceTone, buildThemeStylePreset } from '../support/build-theme-style-preset.ts';
-import { buildThemeTokens } from '../support/build-theme-tokens.ts';
+import { buildSurfaceTone, buildThemeStylePreset } from '#testing/build-theme-style-preset';
+import { buildThemeTokens } from '#testing/build-theme-tokens';
 
 /** Decorative slots that the synthetic application names. */
 type TestSlot =

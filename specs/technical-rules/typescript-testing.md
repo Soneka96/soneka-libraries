@@ -14,6 +14,9 @@ Exercise each independent guard, throw and error branch.
 Do not test mechanical constructors, trivial getters, constants, enums or data-only classes.
 Do not duplicate one branch with arbitrary alternate data.
 
+Import test support through the package `#testing/*` subpath, never through an upward relative path.
+A test that needs a browser environment starts with `// @vitest-environment jsdom`.
+
 ## Proportionate coverage
 
 A unit test verifies the responsibilities of its subject, not its collaborators.

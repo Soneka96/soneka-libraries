@@ -30,6 +30,9 @@
         "#src/*": {
             "source": "./src/*.ts",
             "default": "./dist/*.js"
+        },
+        "#testing/*": {
+            "source": "./test/support/*.ts"
         }
     },
     "files": [

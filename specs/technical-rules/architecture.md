@@ -40,6 +40,15 @@ Classification SHALL read the kind of an error and never its text.
 A theme definition maps every role to a color and states its brightness.
 A theme package SHALL NOT contain a brand palette, a concrete theme or a website preset.
 
+## UI entry points
+
+| Entry point | Responsibility |
+| --- | --- |
+| `@soneka/ui/hooks` | Media query observation, document scroll locking and modal backdrop dismissal |
+
+A component or hook SHALL NOT depend on a router.
+A capability that needs a router, such as focus after navigation, belongs to the application until an explicit router boundary exists.
+
 ## Dependency direction
 
 - Foundation SHALL NOT depend on Theme, UI, React or an application.

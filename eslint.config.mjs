@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
@@ -13,7 +14,7 @@ export default defineConfig(
     { ...js.configs.recommended, name: 'repository/javascript' },
     {
         name: 'repository/typescript',
-        files: ['**/*.ts'],
+        files: ['**/*.ts', '**/*.tsx'],
         extends: [tseslint.configs.recommendedTypeChecked],
         languageOptions: {
             parserOptions: {
@@ -36,6 +37,11 @@ export default defineConfig(
         },
     },
     {
+        name: 'ui/react-hooks',
+        files: ['packages/ui/**/*.{ts,tsx}'],
+        extends: [reactHooks.configs.flat.recommended],
+    },
+    {
         name: 'repository/logger',
         // The logger is the one approved console boundary.
         files: ['packages/foundation/src/diagnostics/console.logger.ts'],
@@ -43,7 +49,7 @@ export default defineConfig(
     },
     {
         name: 'repository/tests',
-        files: ['packages/*/test/**/*.ts'],
+        files: ['packages/*/test/**/*.{ts,tsx}'],
         rules: {
             // Test setup functions keep their inferred shape, as the testing conventions show.
             '@typescript-eslint/explicit-function-return-type': 'off',
