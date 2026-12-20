@@ -16,7 +16,7 @@ function getRatio({
     return ColorContrast.getContrastRatio({
         foreground: ColorContrast.parseCssColor(foreground),
         background: ColorContrast.parseCssColor(background),
-        underlay: underlay === undefined ? undefined : ColorContrast.parseCssColor(underlay),
+        ...(underlay === undefined ? {} : { underlay: ColorContrast.parseCssColor(underlay) }),
     });
 }
 
