@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 interface ThemePackageManifest {
     readonly name: string;
     readonly license: string;
-    readonly repository?: unknown;
+    readonly repository: { readonly type: string; readonly url: string };
     readonly publishConfig: { readonly access: string; readonly registry: string };
     readonly sideEffects: boolean | readonly string[];
     readonly exports: Readonly<Record<string, unknown>>;
@@ -33,8 +33,11 @@ describe('Package manifest behaves correctly', () => {
         expect(manifest.publishConfig.registry).toBe('https://registry.npmjs.org/');
     });
 
-    it('Package manifest declares the MIT license and exposes no private repository metadata', () => {
+    it('Package manifest declares MIT and the approved public source repository', () => {
         expect(manifest.license).toBe('MIT');
-        expect(manifest.repository).toBeUndefined();
+        expect(manifest.repository).toEqual({
+            type: 'git',
+            url: 'git+https://github.com/Soneka96/soneka-libraries.git',
+        });
     });
 });
