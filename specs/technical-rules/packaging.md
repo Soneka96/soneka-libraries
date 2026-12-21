@@ -25,7 +25,8 @@ A package SHALL NOT ship tests, build configuration or source maps that referenc
 - `publishConfig` SHALL set `access` to `public` and `registry` to `https://registry.npmjs.org/`.
 - A published archive is public, so a package SHALL ship only content that the owner approves for public distribution.
 - A package SHALL set `license` to `MIT` and ship a `LICENSE` file that matches the repository `LICENSE`.
-- A package SHALL NOT set `repository`, `homepage` or `bugs` while the source repository is private.
+- A public package SHALL set `repository.type` to `git` and `repository.url` to `git+https://github.com/Soneka96/soneka-libraries.git` for npm Trusted Publishing and provenance.
+- A package SHALL NOT expose private application repositories, internal issue trackers or confidential URLs in its metadata.
 - The `LICENSE` file SHALL name the copyright holder that the owner confirms before publication.
 - Packages in the 0.x range are experimental, and a public API MAY change between releases.
 

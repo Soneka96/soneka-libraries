@@ -3,6 +3,10 @@
     "version": "0.1.0",
     "description": "Accessible React hooks and components for maintainable applications.",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git"
+    },
     "type": "module",
     "sideEffects": [
         "**/*.css"

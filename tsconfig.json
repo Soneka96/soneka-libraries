@@ -10,6 +10,8 @@
         "packages/*/src/**/*.tsx",
         "packages/*/test/**/*.ts",
         "packages/*/test/**/*.tsx",
+        "scripts/**/*.ts",
+        "test/**/*.ts",
         "*.config.ts",
         "vitest.setup.ts"
     ]
