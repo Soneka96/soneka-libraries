@@ -109,11 +109,16 @@ describe('ArchiveValidator.validate() behaves correctly', () => {
     it('validate() rejects missing or mismatched public source repository metadata', () => {
         const missing = validate(archiveWith({ 'package.json': manifestWith({ repository: undefined }) }));
         const mismatched = validate(
-            archiveWith({ 'package.json': manifestWith({ repository: { type: 'git', url: 'git+https://github.com/other/repo.git' } }) }),
+            archiveWith({
+                'package.json': manifestWith({
+                    repository: { type: 'git', url: 'git+https://github.com/other/repo.git' },
+                }),
+            }),
         );
 
-        expect(missing).toContain('package.json repository must identify the approved public Soneka Libraries source.');
-        expect(mismatched).toContain('package.json repository must identify the approved public Soneka Libraries source.');
+        const message = 'package.json repository must identify the approved public Soneka Libraries source.';
+        expect(missing).toContain(message);
+        expect(mismatched).toContain(message);
     });
 
     it('validate() rejects a publishConfig that is not public on the npm registry', () => {
