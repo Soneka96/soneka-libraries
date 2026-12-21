@@ -1,7 +1,12 @@
 {
-    "name": "@soneka/ui",
+    "name": "@soneka96/ui",
     "version": "0.1.0",
     "description": "Accessible React hooks and components for maintainable applications.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git",
+        "directory": "packages/ui"
+    },
     "type": "module",
     "sideEffects": [
         "**/*.css"
@@ -56,5 +61,8 @@
         "jsdom": "^29.1.1",
         "react": "19.3.1",
         "react-dom": "19.3.1"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
     }
 }

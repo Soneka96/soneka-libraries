@@ -14,4 +14,4 @@ Use the Node.js version in `.nvmrc`.
 | Format | `npm run format` |
 | Check everything | `npm run check` |
 | Build packages | `npm run build` |
-| Run one package command | `npm run <script> --workspace @soneka/<name>` |
+| Run one package command | `npm run <script> --workspace @soneka96/<name>` |

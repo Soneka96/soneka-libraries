@@ -1,7 +1,12 @@
 {
-    "name": "@soneka/theme",
+    "name": "@soneka96/theme",
     "version": "0.1.0",
     "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation, shared component recipes and color contrast verification for independently branded applications.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git",
+        "directory": "packages/theme"
+    },
     "type": "module",
     "sideEffects": [
         "**/*.css"
@@ -44,5 +49,8 @@
         "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
         "build": "tsc --project tsconfig.build.json",
         "postbuild": "node --eval \"require('node:fs').copyFileSync('src/recipes/theme-recipes.css', 'dist/recipes.css')\""
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
     }
 }

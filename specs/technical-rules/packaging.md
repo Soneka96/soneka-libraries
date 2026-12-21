@@ -40,7 +40,7 @@ A component package SHALL ship each CSS Module beside its compiled component, wi
 The package SHALL list `**/*.css` in `sideEffects` so that a bundler keeps the stylesheet.
 A consumer SHALL bundle the package with a tool that loads CSS Modules.
 A Vite consumer SHALL list the package in `ssr.noExternal` and, for tests, in `test.server.deps.inline`.
-A component SHALL style itself only with the semantic custom properties that `@soneka/theme` generates.
+A component SHALL style itself only with the semantic custom properties that `@soneka96/theme` generates.
 
 ## Consumer integration
 
