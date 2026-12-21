@@ -12,7 +12,7 @@ Consuming applications own their business behavior, branding, content and deploy
 | `@soneka96/theme` | Semantic color contracts, theme definitions, style contracts and deterministic CSS generation | None on UI, React or an application |
 | `@soneka96/ui` | React hooks and presentation components | React as a peer dependency, Foundation and Theme only when a component needs them |
 
-The identities are candidates until the owner approves a registry scope.
+The owner approved the `@soneka96` scope on the public npm registry.
 A package exists only when it owns an implemented capability.
 Do not create an empty package.
 

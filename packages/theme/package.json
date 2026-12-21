@@ -2,11 +2,7 @@
     "name": "@soneka96/theme",
     "version": "0.1.0",
     "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation, shared component recipes and color contrast verification for independently branded applications.",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/Soneka96/soneka-libraries.git",
-        "directory": "packages/theme"
-    },
+    "license": "MIT",
     "type": "module",
     "sideEffects": [
         "**/*.css"
@@ -51,6 +47,7 @@
         "postbuild": "node --eval \"require('node:fs').copyFileSync('src/recipes/theme-recipes.css', 'dist/recipes.css')\""
     },
     "publishConfig": {
-        "registry": "https://npm.pkg.github.com"
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
     }
 }
