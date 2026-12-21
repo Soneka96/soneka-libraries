@@ -3,6 +3,10 @@
     "version": "0.1.0",
     "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation, shared component recipes and color contrast verification for independently branded applications.",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git"
+    },
     "type": "module",
     "sideEffects": [
         "**/*.css"
