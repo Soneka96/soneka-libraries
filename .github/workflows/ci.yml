@@ -40,9 +40,6 @@ jobs:
             - name: Audit production dependencies
               run: npm run security:audit
 
-            - name: Show formatting for review
-              run: npx prettier scripts/publish/rehearse-packages.ts
-
             - name: Run the complete check
               run: npm run check
 
