@@ -88,13 +88,12 @@ See the npm documentation on [trusted publishing](https://docs.npmjs.com/trusted
 Configure the trusted publisher on npmjs.com under each package, in Settings and Trusted publishing.
 A package must exist before it can have a trusted publisher.
 The first successful publish must follow the configuration within two days.
-The workflow disables provenance because npm supports it only for public repositories.
+The public source repository enables automatic npm provenance attestations for Trusted Publishing.
 
-The `repository` field exposes the private repository address in public metadata.
-The packaging rules forbid the field until the owner approves the disclosure.
-After approval, update the packaging rule and the archive validator, then set the field in each manifest.
-A version that is already published keeps its metadata, so the first workflow publication is a later version.
-Without the field, the publication fails with an authentication error.
+The packages declare their public GitHub source through `repository.url`.
+The source repository SHALL be public only after the owner reviews its complete Git history and previous Actions logs for sensitive material.
+Repository visibility is set by the owner in GitHub Settings and is not changed by the publication workflow.
+Public GitHub source and npm Trusted Publishing allow npm to attach provenance to later automated releases.
 
 After the first workflow publication succeeds, open each package on npmjs.com.
 Select "Require two-factor authentication and disallow tokens" under Publishing access.
@@ -105,7 +104,7 @@ Publish each package manually the first time, because a trusted publisher needs 
 Use an owner account with two-factor authentication and no stored token.
 Publish one package at a time.
 
-1. Use the Node.js version in `.nvmrc`, and check out the approved commit.
+1. Use the Node.js version in `.nvmrc`, and check out the approved commit after the public-source audit and visibility change.
 2. Confirm that `git status --short` prints nothing.
 3. Sign in with `npm login`, and confirm the account with `npm whoami`.
 4. Run `npm ci` and `npm run check`.
@@ -118,7 +117,7 @@ Publish one package at a time.
 11. Publish the inspected archive with `npm publish <archive> --access public --registry https://registry.npmjs.org/` and enter the one-time code.
 12. Verify the result with `npm view @soneka/<name>@<version> version dist.integrity`.
 13. Install the published version into a clean directory and import each public export.
-14. Configure the trusted publisher of each package as described above.
+14. Configure the trusted publisher of each package as described above, then release later versions through GitHub Actions.
 15. Sign out with `npm logout`.
 
 ### Failure recovery
