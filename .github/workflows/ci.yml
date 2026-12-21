@@ -46,3 +46,6 @@ jobs:
 
             - name: Build packages
               run: npm run build
+
+            - name: Rehearse publishing without registry writes
+              run: node scripts/publish/rehearse-packages.ts
