@@ -12,10 +12,6 @@ concurrency:
     group: npm-publish
     cancel-in-progress: false
 
-env:
-    # Provenance requires a public source repository, and the repository is private.
-    NPM_CONFIG_PROVENANCE: 'false'
-
 jobs:
     verify:
         name: verify
