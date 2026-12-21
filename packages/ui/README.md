@@ -1,4 +1,4 @@
-# @soneka96/ui
+# @soneka/ui
 
 Accessible React hooks and components for maintainable applications.
 
@@ -15,15 +15,15 @@ This notice is not a software license.
 
 | Import | Capability |
 | --- | --- |
-| `@soneka96/ui/hooks` | Media query, scroll lock and modal backdrop dismissal hooks |
-| `@soneka96/ui/components` | `Container` and `Heading` components |
+| `@soneka/ui/hooks` | Media query, scroll lock and modal backdrop dismissal hooks |
+| `@soneka/ui/components` | `Container` and `Heading` components |
 
-Install an exact version, for example `npm install @soneka96/ui@0.1.0 --save-exact`.
+Install an exact version, for example `npm install @soneka/ui@0.1.0 --save-exact`.
 React 19 is a peer dependency.
 The package ships ES modules, TypeScript declarations and CSS Modules.
 Bundle it with a tool that loads CSS Modules.
 A Vite consumer lists the package in `ssr.noExternal` and, for tests, in `test.server.deps.inline`.
-Components style themselves with the semantic custom properties that `@soneka96/theme` generates.
+Components style themselves with the semantic custom properties that `@soneka/theme` generates.
 
 ## License
 

@@ -1,4 +1,4 @@
-# @soneka96/foundation
+# @soneka/foundation
 
 Framework-independent technical capabilities for maintainable applications.
 
@@ -15,10 +15,10 @@ This notice is not a software license.
 
 | Import | Capability |
 | --- | --- |
-| `@soneka96/foundation/localization` | Text catalog validation and content overrides |
-| `@soneka96/foundation/diagnostics` | Structured logging and error classification |
+| `@soneka/foundation/localization` | Text catalog validation and content overrides |
+| `@soneka/foundation/diagnostics` | Structured logging and error classification |
 
-Install an exact version, for example `npm install @soneka96/foundation@0.1.0 --save-exact`.
+Install an exact version, for example `npm install @soneka/foundation@0.1.0 --save-exact`.
 The package ships ES modules and TypeScript declarations and requires Node.js 22.22.0 or later.
 
 ## License

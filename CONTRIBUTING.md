@@ -14,7 +14,7 @@ Use the Node.js version in `.nvmrc`.
 | Format | `npm run format` |
 | Check everything | `npm run check` |
 | Build packages | `npm run build` |
-| Run one package command | `npm run <script> --workspace @soneka96/<name>` |
+| Run one package command | `npm run <script> --workspace @soneka/<name>` |
 
 ## Release
 
@@ -27,7 +27,7 @@ Publication is deliberate, version specific and irreversible.
 - Use the Node.js version in `.nvmrc`.
 - Run every command from the repository root, on a clean checkout of the approved commit.
 - Sign in with `npm login` and confirm the account with `npm whoami`.
-- Use an account with two-factor authentication that owns the `@soneka96` scope.
+- Use an account with two-factor authentication that owns the `@soneka` scope.
 - Never store a token in the repository, a `.npmrc` file or a log.
 
 ### Procedure
@@ -37,20 +37,20 @@ Replace `<name>` with `foundation`, `theme` or `ui`. Publish one package at a ti
 1. Verify the source revision. `git status --short` prints nothing, and `git rev-parse HEAD` equals the approved commit.
 2. Run `npm ci` and `npm run check`.
 3. Read the version with `node -p "require('./packages/<name>/package.json').version"` and confirm that it is the approved version.
-4. Confirm the version is new. `npm view @soneka96/<name>@<version> version` SHALL fail with E404.
-5. Build the artifact with `npm pack --workspace @soneka96/<name> --pack-destination <empty directory outside the repository>`.
+4. Confirm the version is new. `npm view @soneka/<name>@<version> version` SHALL fail with E404.
+5. Build the artifact with `npm pack --workspace @soneka/<name> --pack-destination <empty directory outside the repository>`.
 6. Inspect the archive with `tar -tzf <archive>`. It contains only `package.json`, `README.md`, `LICENSE` and `dist`.
 7. Confirm that no source map, test, local path, credential or other registry configuration is present.
 8. Confirm that the archive contains `LICENSE` and that it names the copyright holder without any `PENDING` marker.
 9. Publish the inspected archive with `npm publish <archive> --access public --registry https://registry.npmjs.org/`.
-10. Verify the result with `npm view @soneka96/<name>@<version> version dist.integrity`.
+10. Verify the result with `npm view @soneka/<name>@<version> version dist.integrity`.
 11. Install the published version into a clean directory and import each public export.
 
 ### Failure recovery and immutable versions
 
 - A published version SHALL NOT be replaced or reused. The registry rejects a republished version.
 - Fix a defect in the source and publish a new version.
-- Mark a faulty version with `npm deprecate @soneka96/<name>@<version> "<reason>"`.
+- Mark a faulty version with `npm deprecate @soneka/<name>@<version> "<reason>"`.
 - Unpublish only within the registry policy window and only with owner approval.
 - When a publication stops partway, run `npm view` for the version to learn whether it exists before any retry.
 - Roll back a consumer by pinning the previous exact version.

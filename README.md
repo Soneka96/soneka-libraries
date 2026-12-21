@@ -18,9 +18,9 @@ This notice is not a software license.
 
 | Package | Capability |
 | --- | --- |
-| `@soneka96/foundation` | Localization and diagnostics |
-| `@soneka96/theme` | Theme contracts, style contracts, stylesheet generation, contrast checks and shared recipes CSS |
-| `@soneka96/ui` | React hooks and components |
+| `@soneka/foundation` | Localization and diagnostics |
+| `@soneka/theme` | Theme contracts, style contracts, stylesheet generation, contrast checks and shared recipes CSS |
+| `@soneka/ui` | React hooks and components |
 
 ## License
 
