@@ -106,13 +106,14 @@ describe('ArchiveValidator.validate() behaves correctly', () => {
         expect(problems).toEqual([`package.json identity is not ${NAME}@${VERSION}.`]);
     });
 
-    it('validate() rejects repository, homepage and bugs while the source repository is private', () => {
-        const problems = validate(
-            archiveWith({ 'package.json': manifestWith({ repository: { url: 'x' }, homepage: 'x', bugs: 'x' }) }),
+    it('validate() rejects missing or mismatched public source repository metadata', () => {
+        const missing = validate(archiveWith({ 'package.json': manifestWith({ repository: undefined }) }));
+        const mismatched = validate(
+            archiveWith({ 'package.json': manifestWith({ repository: { type: 'git', url: 'git+https://github.com/other/repo.git' } }) }),
         );
 
-        expect(problems).toHaveLength(3);
-        expect(problems[0]).toContain('sets repository');
+        expect(missing).toContain('package.json repository must identify the approved public Soneka Libraries source.');
+        expect(mismatched).toContain('package.json repository must identify the approved public Soneka Libraries source.');
     });
 
     it('validate() rejects a publishConfig that is not public on the npm registry', () => {
