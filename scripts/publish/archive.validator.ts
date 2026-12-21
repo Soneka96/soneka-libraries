@@ -148,7 +148,7 @@ export class ArchiveValidator {
         return problems;
     }
 
-    /** Checks identity, licensing, public access and the absence of private-repository fields. */
+    /** Checks identity, licensing, public access and the approved source repository. */
     private checkMetadata(manifest: Record<string, unknown>, name: string, version: string): string[] {
         const problems: string[] = [];
         if (manifest['name'] !== name || manifest['version'] !== version) {
@@ -171,10 +171,13 @@ export class ArchiveValidator {
         ) {
             problems.push('package.json publishConfig is not public access on the npm registry.');
         }
-        for (const field of ['repository', 'homepage', 'bugs']) {
-            if (field in manifest) {
-                problems.push(`package.json sets ${field}, which the private source repository forbids.`);
-            }
+        const repository: unknown = manifest['repository'];
+        if (
+            !isRecord(repository) ||
+            repository['type'] !== 'git' ||
+            repository['url'] !== 'git+https://github.com/Soneka96/soneka-libraries.git'
+        ) {
+            problems.push('package.json repository must identify the approved public Soneka Libraries source.');
         }
         const scripts: unknown = manifest['scripts'];
         for (const script of INSTALL_SCRIPTS) {
