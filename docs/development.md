@@ -31,43 +31,101 @@ See [verification](../specs/technical-rules/verify-commands.md) for the required
 A locally packed archive proves local integration only.
 Never commit an archive or a `file:` path.
 
-## Manual npm publishing
+## npm publishing
 
-The owner publishes each package manually to the public npm registry under the `@soneka` scope.
-No workflow publishes, and a push or pull request never publishes.
+The owner publishes each package to the public npm registry under the `@soneka` scope.
+A push, pull request or merge never publishes.
 Publication is version specific and irreversible.
 See [packaging](../specs/technical-rules/packaging.md) for the metadata requirements.
 
-### Prerequisites
+### Publish through GitHub Actions
 
-- Use the Node.js version in `.nvmrc`.
-- Check out the approved commit with a clean working tree.
-- Sign in with `npm login` and confirm the account with `npm whoami`.
-- Use an account with two-factor authentication that owns the `@soneka` scope.
-- Never store a token in the repository, a `.npmrc` file or a log.
+Each package versions independently.
+Run these steps from the owner account after the first publication below.
 
-### Procedure
+1. Raise `version` in the manifest of each package to publish, and merge the approved change to `main`.
+2. Start the `Publish` workflow on `main` with `gh workflow run publish.yml --ref main`, or from the Actions tab.
+3. Read the run summary. It lists each package as published, skipped or failed.
+4. After a failure, correct the cause and start the workflow again.
 
+The workflow `.github/workflows/publish.yml` uses `workflow_dispatch` only and runs on GitHub-hosted runners.
+Its `guard` step rejects any run that is not on `main` or not started by the repository owner.
+One run publishes at a time, and the `verify` job holds no publishing permission.
+Only the `publish` job holds `id-token: write`, and it holds no npm token.
+
+The `verify` job runs `npm run check` and `npm run security:audit`.
+The `publish` job runs `scripts/publish/publish-packages.ts`, which follows these rules:
+
+- Read each name and version from `packages/*/package.json`.
+- Query the registry for the exact version, and skip a version that exists.
+- Fail on any registry, network or authentication answer other than found or not found.
+- Build, pack and validate every unpublished package before it publishes any package.
+- Allow only `package.json`, `README.md`, `LICENSE` and `dist` in the archive.
+- Reject a source map, test, local path or credential.
+- Validate the metadata, the export targets, the declarations, the stylesheets and the MIT `LICENSE`.
+- Install each archive into a clean directory and import each export.
+- Publish in package order and stop at the first failure.
+- Read each published version back and compare its integrity with the archive.
+
+A run that stops partway leaves the earlier packages published.
+Start the workflow again, and it skips them.
+
+### Trusted Publishing requirements
+
+The workflow authenticates to npm with OpenID Connect and needs no token.
+See the npm documentation on [trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+
+| Requirement | Value |
+| --- | --- |
+| npm CLI | 11.5.1 or later, which the workflow installs |
+| Node.js | 22.14.0 or later, which `.nvmrc` provides |
+| Runner | GitHub-hosted |
+| Workflow permission | `id-token: write` on the `publish` job |
+| Package manifest | `repository.url` equals `git+https://github.com/Soneka96/soneka-libraries.git` |
+| npm trusted publisher | User `Soneka96`, repository `soneka-libraries`, workflow filename `publish.yml` |
+| Allowed action | `npm publish` |
+
+Configure the trusted publisher on npmjs.com under each package, in Settings and Trusted publishing.
+A package must exist before it can have a trusted publisher.
+The first successful publish must follow the configuration within two days.
+The workflow disables provenance because npm supports it only for public repositories.
+
+The `repository` field exposes the private repository address in public metadata.
+The packaging rules forbid the field until the owner approves the disclosure.
+After approval, update the packaging rule and the archive validator, then set the field in each manifest.
+A version that is already published keeps its metadata, so the first workflow publication is a later version.
+Without the field, the publication fails with an authentication error.
+
+After the first workflow publication succeeds, open each package on npmjs.com.
+Select "Require two-factor authentication and disallow tokens" under Publishing access.
+
+### First publication
+
+Publish each package manually the first time, because a trusted publisher needs an existing package.
+Use an owner account with two-factor authentication and no stored token.
 Publish one package at a time.
 
-1. Confirm the source. `git status --short` prints nothing, and `git rev-parse HEAD` equals the approved commit.
-2. Run `npm ci` and `npm run check`.
-3. Read the version with `node -p "require('./packages/<name>/package.json').version"` and confirm it is the approved version.
-4. Confirm the version is new. `npm view @soneka/<name>@<version> version` fails with E404.
-5. Create the archive with `npm pack --workspace @soneka/<name> --pack-destination <empty directory outside the repository>`.
-6. List the archive with `tar -tzf <archive>`. It contains only `package.json`, `README.md`, `LICENSE` and `dist`.
-7. Confirm the archive holds no source map, test, local path, credential or registry configuration.
-8. Confirm `LICENSE` is the MIT license and names the copyright holder without a `PENDING` marker.
-9. Publish the inspected archive with `npm publish <archive> --access public --registry https://registry.npmjs.org/`.
-10. Verify the result with `npm view @soneka/<name>@<version> version dist.integrity`.
-11. Install the published version into a clean directory and import each public export.
+1. Use the Node.js version in `.nvmrc`, and check out the approved commit.
+2. Confirm that `git status --short` prints nothing.
+3. Sign in with `npm login`, and confirm the account with `npm whoami`.
+4. Run `npm ci` and `npm run check`.
+5. Read the version with `node -p "require('./packages/<name>/package.json').version"` and confirm it is the approved version.
+6. Confirm the version is new. `npm view @soneka/<name>@<version> version` fails with E404.
+7. Create the archive with `npm pack --workspace @soneka/<name> --pack-destination <empty directory outside the repository>`.
+8. List the archive with `tar -tzf <archive>`. It contains only `package.json`, `README.md`, `LICENSE` and `dist`.
+9. Confirm that the archive holds no source map, test, local path, credential or registry configuration.
+10. Confirm that `LICENSE` is the MIT license and names the copyright holder without a `PENDING` marker.
+11. Publish the inspected archive with `npm publish <archive> --access public --registry https://registry.npmjs.org/` and enter the one-time code.
+12. Verify the result with `npm view @soneka/<name>@<version> version dist.integrity`.
+13. Install the published version into a clean directory and import each public export.
+14. Configure the trusted publisher of each package as described above.
+15. Sign out with `npm logout`.
 
 ### Failure recovery
 
 - A published version cannot be replaced or reused. Fix the source and publish a new version.
 - Mark a faulty version with `npm deprecate @soneka/<name>@<version> "<reason>"`.
 - Unpublish only within the npm policy window.
-- When a publication stops partway, run `npm view` for the version before any retry.
 - Roll a consumer back by pinning the previous exact version.
 
 Version 0.x releases are experimental, and each package README states the notice.

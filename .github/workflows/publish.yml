@@ -1,0 +1,85 @@
+name: Publish
+
+on:
+    workflow_dispatch:
+
+# Only the repository owner publishes manually from main. A push, pull request or merge never publishes.
+# The verify job has no publishing access. The publish job alone receives the OIDC token for npm Trusted Publishing.
+# See docs/development.md.
+permissions: {}
+
+concurrency:
+    group: npm-publish
+    cancel-in-progress: false
+
+env:
+    # Provenance requires a public source repository, and the repository is private.
+    NPM_CONFIG_PROVENANCE: 'false'
+
+jobs:
+    verify:
+        name: verify
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Reject an unauthorized actor or branch
+              run: node scripts/publish/publish-packages.ts guard
+
+            - name: Install locked dependencies
+              env:
+                  # No job commits, so the Git hook is not installed.
+                  HUSKY: '0'
+              run: npm ci
+
+            - name: Run the complete check
+              run: npm run check
+
+            - name: Audit production dependencies
+              run: npm run security:audit
+
+    publish:
+        name: publish
+        needs: verify
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  package-manager-cache: false
+
+            - name: Reject an unauthorized actor or branch
+              run: node scripts/publish/publish-packages.ts guard
+
+            - name: Install an npm version that supports Trusted Publishing
+              # Trusted Publishing needs npm 11.5.1 or later.
+              run: npm install --global npm@11.20.0
+
+            - name: Install locked dependencies without lifecycle scripts
+              run: npm ci --ignore-scripts
+
+            - name: Publish unpublished package versions
+              run: node scripts/publish/publish-packages.ts publish
