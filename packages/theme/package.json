@@ -1,0 +1,56 @@
+{
+    "name": "@soneka96/theme",
+    "version": "0.1.0",
+    "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation, shared component recipes and color contrast verification for independently branded applications.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git",
+        "directory": "packages/theme"
+    },
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "engines": {
+        "node": ">=22.22.0"
+    },
+    "exports": {
+        "./contracts": {
+            "types": "./dist/contracts/index.d.ts",
+            "default": "./dist/contracts/index.js"
+        },
+        "./contrast": {
+            "types": "./dist/contrast/index.d.ts",
+            "default": "./dist/contrast/index.js"
+        },
+        "./style": {
+            "types": "./dist/style/index.d.ts",
+            "default": "./dist/style/index.js"
+        },
+        "./stylesheet": {
+            "types": "./dist/stylesheet/index.d.ts",
+            "default": "./dist/stylesheet/index.js"
+        },
+        "./recipes.css": "./dist/recipes.css"
+    },
+    "imports": {
+        "#src/*": {
+            "source": "./src/*.ts",
+            "default": "./dist/*.js"
+        },
+        "#testing/*": {
+            "source": "./test/support/*.ts"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+        "build": "tsc --project tsconfig.build.json",
+        "postbuild": "node --eval \"require('node:fs').copyFileSync('src/recipes/theme-recipes.css', 'dist/recipes.css')\""
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    }
+}

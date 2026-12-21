@@ -1,0 +1,55 @@
+# Packaging and distribution
+
+## Artifacts
+
+Every package SHALL publish a consumable artifact built from its source.
+The artifact SHALL contain:
+
+- JavaScript modules compiled from the source.
+- TypeScript declarations for every public export.
+- Required CSS and runtime assets.
+- Package version metadata.
+
+Consumers SHALL NOT need access to source or internal paths.
+A package SHALL list its public entry points in an explicit `exports` map.
+A package SHALL list shipped files in `files`.
+A package SHALL NOT ship tests, build configuration or source maps that reference absent source.
+
+## Metadata
+
+- A package SHALL set `type`, `exports`, `files`, `engines` and `version`.
+- A package SHALL declare external runtime dependencies in `dependencies` or `peerDependencies`.
+- A package SHALL NOT depend on a development tool at runtime.
+- A package SHALL NOT claim a registry scope that the owner has not approved.
+- A package SHALL use the `@soneka96` scope and publish to the private GitHub Packages registry through `publishConfig`.
+
+## Versioning
+
+- Each package versions independently, starting in the 0.x range.
+- A breaking change to a public export SHALL raise the minor version while the package is 0.x.
+- Consumers SHALL pin an exact version.
+
+## Verification
+
+- `npm run build` SHALL produce the artifact in `dist`.
+- `npm pack` SHALL list the expected contents.
+- The packed artifact SHALL install into a clean directory and resolve each public export and declaration.
+
+## CSS Modules
+
+A component package SHALL ship each CSS Module beside its compiled component, with the same relative path.
+The package SHALL list `**/*.css` in `sideEffects` so that a bundler keeps the stylesheet.
+A consumer SHALL bundle the package with a tool that loads CSS Modules.
+A Vite consumer SHALL list the package in `ssr.noExternal` and, for tests, in `test.server.deps.inline`.
+A component SHALL style itself only with the semantic custom properties that `@soneka96/theme` generates.
+
+## Consumer integration
+
+- A consumer installs a package by exact version.
+- A consumer SHALL NOT commit a developer-specific `file:` path or a package archive.
+- Local development MAY install a locally packed archive without committing it.
+- Durable installation by CI and Cloudflare builds uses the private GitHub Packages registry at `https://npm.pkg.github.com`.
+- A consumer lockfile SHALL record the registry URL and integrity hash of each installed package.
+- The owner approves publication, credentials, package access and registry configuration.
+- A published version SHALL NOT be replaced or reused.
+- Rolling back means pinning the previous exact version in the consumer.

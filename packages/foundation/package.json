@@ -1,0 +1,41 @@
+{
+    "name": "@soneka96/foundation",
+    "version": "0.1.0",
+    "description": "Framework-independent technical capabilities for maintainable applications.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git",
+        "directory": "packages/foundation"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": ">=22.22.0"
+    },
+    "exports": {
+        "./localization": {
+            "types": "./dist/localization/index.d.ts",
+            "default": "./dist/localization/index.js"
+        },
+        "./diagnostics": {
+            "types": "./dist/diagnostics/index.d.ts",
+            "default": "./dist/diagnostics/index.js"
+        }
+    },
+    "imports": {
+        "#src/*": {
+            "source": "./src/*.ts",
+            "default": "./dist/*.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "prebuild": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+        "build": "tsc --project tsconfig.build.json"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    }
+}

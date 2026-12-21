@@ -1,0 +1,16 @@
+/* Each heading level takes one text style, so every page shares one hierarchy. */
+h1.heading {
+    font: var(--text-display-large);
+    letter-spacing: var(--tracking-display-large, normal);
+    text-transform: var(--text-transform-display-large, none);
+}
+
+h2.heading {
+    font: var(--text-headline-large);
+    letter-spacing: var(--tracking-headline-large, normal);
+    text-transform: var(--text-transform-headline-large, none);
+}
+
+h3.heading {
+    font: var(--text-title-medium);
+}

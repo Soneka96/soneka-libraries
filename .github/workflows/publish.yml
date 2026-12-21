@@ -1,0 +1,106 @@
+name: Publish
+
+# Publishes one package at one version to the private GitHub Packages registry.
+# Only a manual run publishes. A push or a pull request never does.
+# See CONTRIBUTING.md for the release procedure.
+on:
+    workflow_dispatch:
+        inputs:
+            package:
+                description: Package to publish
+                type: choice
+                required: true
+                options:
+                    - foundation
+                    - theme
+                    - ui
+            version:
+                description: Exact version to publish, which must equal the version in the package manifest
+                type: string
+                required: true
+
+permissions:
+    contents: read
+    packages: write
+
+concurrency:
+    group: publish-${{ inputs.package }}
+    cancel-in-progress: false
+
+jobs:
+    publish:
+        name: publish
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        env:
+            PACKAGE_NAME: ${{ inputs.package }}
+            PACKAGE_VERSION: ${{ inputs.version }}
+        steps:
+            - name: Validate the requested version
+              run: |
+                  if ! [[ "$PACKAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                      echo "::error::The version must be an exact MAJOR.MINOR.PATCH release."
+                      exit 1
+                  fi
+
+            - name: Check out repository
+              # Pinned to the commit of v7.0.1. The step needs no persisted Git credential, so the job token
+              # that can write packages never sits in the checkout for the install and check steps.
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with:
+                  persist-credentials: false
+
+            - name: Set up Node.js
+              # Pinned to the commit of v7.2.0.
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+                  registry-url: https://npm.pkg.github.com
+                  scope: '@soneka96'
+
+            - name: Confirm the manifest version and scoped name
+              run: |
+                  node --eval "
+                  const manifest = JSON.parse(require('node:fs').readFileSync('packages/' + process.env.PACKAGE_NAME + '/package.json', 'utf8'));
+                  if (manifest.name !== '@soneka96/' + process.env.PACKAGE_NAME) { throw new Error('Unexpected package name ' + manifest.name); }
+                  if (manifest.version !== process.env.PACKAGE_VERSION) { throw new Error('Manifest version ' + manifest.version + ' differs from the requested version.'); }
+                  "
+
+            - name: Install locked dependencies
+              env:
+                  # No job commits, so the Git hook is not installed.
+                  HUSKY: '0'
+              run: npm ci
+
+            - name: Audit production dependencies
+              run: npm run security:audit
+
+            - name: Check formatting, lint, types, tests and build
+              run: npm run check
+
+            - name: Refuse to republish an existing version
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  if output=$(npm view "@soneka96/${PACKAGE_NAME}@${PACKAGE_VERSION}" version 2>&1); then
+                      echo "::error::Version ${PACKAGE_VERSION} of @soneka96/${PACKAGE_NAME} already exists. Never reuse a version."
+                      exit 1
+                  fi
+                  if ! grep -q "E404" <<< "$output"; then
+                      echo "::error::The registry lookup failed for a reason other than a missing version."
+                      echo "$output"
+                      exit 1
+                  fi
+
+            - name: List the artifact contents
+              run: npm pack --dry-run --workspace "packages/${PACKAGE_NAME}"
+
+            - name: Publish the package
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: npm publish --workspace "packages/${PACKAGE_NAME}"
+
+            - name: Record the published revision
+              run: echo "Published @soneka96/${PACKAGE_NAME}@${PACKAGE_VERSION} from ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
