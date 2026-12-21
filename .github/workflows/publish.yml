@@ -44,10 +44,15 @@ jobs:
                   fi
 
             - name: Check out repository
-              uses: actions/checkout@v7
+              # Pinned to the commit of v7.0.1. The step needs no persisted Git credential, so the job token
+              # that can write packages never sits in the checkout for the install and check steps.
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with:
+                  persist-credentials: false
 
             - name: Set up Node.js
-              uses: actions/setup-node@v7
+              # Pinned to the commit of v7.2.0.
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
               with:
                   node-version-file: .nvmrc
                   cache: npm
