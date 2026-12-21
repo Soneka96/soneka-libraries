@@ -13,7 +13,7 @@ interface ThemePackageManifest {
     readonly exports: Readonly<Record<string, unknown>>;
 }
 
-/** The parsed manifest of `@soneka96/theme`. */
+/** The parsed manifest of `@soneka/theme`. */
 const manifest: ThemePackageManifest = JSON.parse(
     readFileSync(resolve(import.meta.dirname, '../package.json'), 'utf8'),
 ) as ThemePackageManifest;
@@ -28,7 +28,7 @@ describe('Package manifest behaves correctly', () => {
     });
 
     it('Package manifest is published under the owner scope as a public package on the npm registry', () => {
-        expect(manifest.name).toBe('@soneka96/theme');
+        expect(manifest.name).toBe('@soneka/theme');
         expect(manifest.publishConfig.access).toBe('public');
         expect(manifest.publishConfig.registry).toBe('https://registry.npmjs.org/');
     });

@@ -8,11 +8,11 @@ Consuming applications own their business behavior, branding, content and deploy
 
 | Package | Ownership | Runtime dependencies |
 | --- | --- | --- |
-| `@soneka96/foundation` | Framework-independent technical capabilities such as catalog validation and diagnostics | None on Theme, UI, React or an application |
-| `@soneka96/theme` | Semantic color contracts, theme definitions, style contracts and deterministic CSS generation | None on UI, React or an application |
-| `@soneka96/ui` | React hooks and presentation components | React as a peer dependency, Foundation and Theme only when a component needs them |
+| `@soneka/foundation` | Framework-independent technical capabilities such as catalog validation and diagnostics | None on Theme, UI, React or an application |
+| `@soneka/theme` | Semantic color contracts, theme definitions, style contracts and deterministic CSS generation | None on UI, React or an application |
+| `@soneka/ui` | React hooks and presentation components | React as a peer dependency, Foundation and Theme only when a component needs them |
 
-The owner approved the `@soneka96` scope on the public npm registry.
+The owner approved the `@soneka` scope on the public npm registry.
 A package exists only when it owns an implemented capability.
 Do not create an empty package.
 
@@ -20,8 +20,8 @@ Do not create an empty package.
 
 | Entry point | Responsibility |
 | --- | --- |
-| `@soneka96/foundation/localization` | Validates text catalogs and placeholders, and resolves allowed content overrides without changing the base catalog |
-| `@soneka96/foundation/diagnostics` | Structured failure logging, kind-based error classification and safe unexpected-error reporting |
+| `@soneka/foundation/localization` | Validates text catalogs and placeholders, and resolves allowed content overrides without changing the base catalog |
+| `@soneka/foundation/diagnostics` | Structured failure logging, kind-based error classification and safe unexpected-error reporting |
 
 Diagnostic contracts SHALL carry bounded, non-sensitive facts only.
 They SHALL NOT carry an error name, message or stack, a request body, a URL, a header or an identity.
@@ -31,11 +31,11 @@ Classification SHALL read the kind of an error and never its text.
 
 | Entry point | Responsibility |
 | --- | --- |
-| `@soneka96/theme/contracts` | The 55-role semantic color contract `ThemeTokens`, `ThemeDefinition` and `ThemeBrightness` |
-| `@soneka96/theme/style` | Typography, spacing, geometry, surface tone, font face, motion, decoration and edge contracts, and the decoration slots that an application names |
-| `@soneka96/theme/stylesheet` | `ThemeStylesheetFactory`, which renders a definition, a style preset and a decoration preset to deterministic semantic CSS |
-| `@soneka96/theme/recipes.css` | Shared component recipes for actions, focus indicator, tint, modal veil and reduced motion, which consume the variables that the stylesheet factory renders |
-| `@soneka96/theme/contrast` | WCAG contrast measurement of the CSS color forms that semantic roles use |
+| `@soneka/theme/contracts` | The 55-role semantic color contract `ThemeTokens`, `ThemeDefinition` and `ThemeBrightness` |
+| `@soneka/theme/style` | Typography, spacing, geometry, surface tone, font face, motion, decoration and edge contracts, and the decoration slots that an application names |
+| `@soneka/theme/stylesheet` | `ThemeStylesheetFactory`, which renders a definition, a style preset and a decoration preset to deterministic semantic CSS |
+| `@soneka/theme/recipes.css` | Shared component recipes for actions, focus indicator, tint, modal veil and reduced motion, which consume the variables that the stylesheet factory renders |
+| `@soneka/theme/contrast` | WCAG contrast measurement of the CSS color forms that semantic roles use |
 
 A theme definition maps every role to a color and states its brightness.
 A theme package SHALL NOT contain a brand palette, a concrete theme or a website preset.
@@ -44,8 +44,8 @@ A theme package SHALL NOT contain a brand palette, a concrete theme or a website
 
 | Entry point | Responsibility |
 | --- | --- |
-| `@soneka96/ui/hooks` | Media query observation, document scroll locking and modal backdrop dismissal |
-| `@soneka96/ui/components` | `Container`, the page width tiers, and `Heading`, one semantic heading level with its shared text style |
+| `@soneka/ui/hooks` | Media query observation, document scroll locking and modal backdrop dismissal |
+| `@soneka/ui/components` | `Container`, the page width tiers, and `Heading`, one semantic heading level with its shared text style |
 
 A component or hook SHALL NOT depend on a router.
 A capability that needs a router, such as focus after navigation, belongs to the application until an explicit router boundary exists.

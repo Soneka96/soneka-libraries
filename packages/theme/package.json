@@ -1,5 +1,5 @@
 {
-    "name": "@soneka96/theme",
+    "name": "@soneka/theme",
     "version": "0.1.0",
     "description": "Semantic theme contracts, style contracts, deterministic stylesheet generation, shared component recipes and color contrast verification for independently branded applications.",
     "license": "MIT",

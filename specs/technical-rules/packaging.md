@@ -21,7 +21,7 @@ A package SHALL NOT ship tests, build configuration or source maps that referenc
 - A package SHALL declare external runtime dependencies in `dependencies` or `peerDependencies`.
 - A package SHALL NOT depend on a development tool at runtime.
 - A package SHALL NOT claim a registry scope that the owner has not approved.
-- A package SHALL use the `@soneka96` scope and publish publicly to the npm registry through `publishConfig`.
+- A package SHALL use the `@soneka` scope and publish publicly to the npm registry through `publishConfig`.
 - `publishConfig` SHALL set `access` to `public` and `registry` to `https://registry.npmjs.org/`.
 - A published archive is public, so a package SHALL ship only content that the owner approves for public distribution.
 - A package SHALL set `license` to `MIT` and ship a `LICENSE` file that matches the repository `LICENSE`.
@@ -47,7 +47,7 @@ A component package SHALL ship each CSS Module beside its compiled component, wi
 The package SHALL list `**/*.css` in `sideEffects` so that a bundler keeps the stylesheet.
 A consumer SHALL bundle the package with a tool that loads CSS Modules.
 A Vite consumer SHALL list the package in `ssr.noExternal` and, for tests, in `test.server.deps.inline`.
-A component SHALL style itself only with the semantic custom properties that `@soneka96/theme` generates.
+A component SHALL style itself only with the semantic custom properties that `@soneka/theme` generates.
 
 ## Consumer integration
 

@@ -2,7 +2,7 @@
 
 Use one specification system under `specs/`.
 Technical rules are standing contracts.
-Operational procedures live in `CONTRIBUTING.md` and the verification rules.
+Operational procedures live in `docs/development.md` and the verification rules.
 
 ## Intended state
 
