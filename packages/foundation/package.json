@@ -3,6 +3,10 @@
     "version": "0.1.0",
     "description": "Framework-independent technical capabilities for maintainable applications.",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Soneka96/soneka-libraries.git"
+    },
     "type": "module",
     "sideEffects": false,
     "engines": {
