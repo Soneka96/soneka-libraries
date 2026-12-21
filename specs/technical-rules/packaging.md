@@ -21,7 +21,11 @@ A package SHALL NOT ship tests, build configuration or source maps that referenc
 - A package SHALL declare external runtime dependencies in `dependencies` or `peerDependencies`.
 - A package SHALL NOT depend on a development tool at runtime.
 - A package SHALL NOT claim a registry scope that the owner has not approved.
-- A package SHALL use the `@soneka96` scope and publish to the private GitHub Packages registry through `publishConfig`.
+- A package SHALL use the `@soneka96` scope and publish publicly to the npm registry through `publishConfig`.
+- `publishConfig` SHALL set `access` to `public` and `registry` to `https://registry.npmjs.org/`.
+- A published archive is public, so a package SHALL ship only content that the owner approves for public distribution.
+- The owner SHALL approve a license before the first publication.
+- Packages in the 0.x range are experimental, and a public API MAY change between releases.
 
 ## Versioning
 
@@ -48,7 +52,7 @@ A component SHALL style itself only with the semantic custom properties that `@s
 - A consumer installs a package by exact version.
 - A consumer SHALL NOT commit a developer-specific `file:` path or a package archive.
 - Local development MAY install a locally packed archive without committing it.
-- Durable installation by CI and Cloudflare builds uses the private GitHub Packages registry at `https://npm.pkg.github.com`.
+- Durable installation by CI and Cloudflare builds uses the public npm registry at `https://registry.npmjs.org/` without credentials.
 - A consumer lockfile SHALL record the registry URL and integrity hash of each installed package.
 - The owner approves publication, credentials, package access and registry configuration.
 - A published version SHALL NOT be replaced or reused.

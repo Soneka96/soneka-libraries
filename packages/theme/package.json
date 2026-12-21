@@ -51,6 +51,7 @@
         "postbuild": "node --eval \"require('node:fs').copyFileSync('src/recipes/theme-recipes.css', 'dist/recipes.css')\""
     },
     "publishConfig": {
-        "registry": "https://npm.pkg.github.com"
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
     }
 }
