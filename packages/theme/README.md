@@ -24,3 +24,7 @@ This notice is not a software license.
 Install an exact version, for example `npm install @soneka96/theme@0.1.0 --save-exact`.
 The package ships ES modules and TypeScript declarations and requires Node.js 22.22.0 or later.
 Import `recipes.css` through a bundler that keeps stylesheets.
+
+## License
+
+MIT. See the `LICENSE` file.

@@ -21,3 +21,7 @@ This notice is not a software license.
 | `@soneka96/foundation` | Localization and diagnostics |
 | `@soneka96/theme` | Theme contracts, style contracts, stylesheet generation, contrast checks and shared recipes CSS |
 | `@soneka96/ui` | React hooks and components |
+
+## License
+
+MIT. See the [LICENSE](LICENSE) file.

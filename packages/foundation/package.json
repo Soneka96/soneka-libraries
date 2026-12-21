@@ -2,11 +2,7 @@
     "name": "@soneka96/foundation",
     "version": "0.1.0",
     "description": "Framework-independent technical capabilities for maintainable applications.",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/Soneka96/soneka-libraries.git",
-        "directory": "packages/foundation"
-    },
+    "license": "MIT",
     "type": "module",
     "sideEffects": false,
     "engines": {

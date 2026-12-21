@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 /** The manifest fields of the published package that this test protects. */
 interface ThemePackageManifest {
     readonly name: string;
+    readonly license: string;
+    readonly repository?: unknown;
     readonly publishConfig: { readonly access: string; readonly registry: string };
     readonly sideEffects: boolean | readonly string[];
     readonly exports: Readonly<Record<string, unknown>>;
@@ -29,5 +31,10 @@ describe('Package manifest behaves correctly', () => {
         expect(manifest.name).toBe('@soneka96/theme');
         expect(manifest.publishConfig.access).toBe('public');
         expect(manifest.publishConfig.registry).toBe('https://registry.npmjs.org/');
+    });
+
+    it('Package manifest declares the MIT license and exposes no private repository metadata', () => {
+        expect(manifest.license).toBe('MIT');
+        expect(manifest.repository).toBeUndefined();
     });
 });

@@ -20,3 +20,7 @@ This notice is not a software license.
 
 Install an exact version, for example `npm install @soneka96/foundation@0.1.0 --save-exact`.
 The package ships ES modules and TypeScript declarations and requires Node.js 22.22.0 or later.
+
+## License
+
+MIT. See the `LICENSE` file.

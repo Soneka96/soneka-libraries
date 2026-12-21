@@ -39,11 +39,12 @@ Replace `<name>` with `foundation`, `theme` or `ui`. Publish one package at a ti
 3. Read the version with `node -p "require('./packages/<name>/package.json').version"` and confirm that it is the approved version.
 4. Confirm the version is new. `npm view @soneka96/<name>@<version> version` SHALL fail with E404.
 5. Build the artifact with `npm pack --workspace @soneka96/<name> --pack-destination <empty directory outside the repository>`.
-6. Inspect the archive with `tar -tzf <archive>`. It contains only `package.json`, `README.md` and `dist`.
+6. Inspect the archive with `tar -tzf <archive>`. It contains only `package.json`, `README.md`, `LICENSE` and `dist`.
 7. Confirm that no source map, test, local path, credential or other registry configuration is present.
-8. Publish the inspected archive with `npm publish <archive> --access public --registry https://registry.npmjs.org/`.
-9. Verify the result with `npm view @soneka96/<name>@<version> version dist.integrity`.
-10. Install the published version into a clean directory and import each public export.
+8. Confirm that the archive contains `LICENSE` and that it names the copyright holder without any `PENDING` marker.
+9. Publish the inspected archive with `npm publish <archive> --access public --registry https://registry.npmjs.org/`.
+10. Verify the result with `npm view @soneka96/<name>@<version> version dist.integrity`.
+11. Install the published version into a clean directory and import each public export.
 
 ### Failure recovery and immutable versions
 

@@ -24,7 +24,9 @@ A package SHALL NOT ship tests, build configuration or source maps that referenc
 - A package SHALL use the `@soneka96` scope and publish publicly to the npm registry through `publishConfig`.
 - `publishConfig` SHALL set `access` to `public` and `registry` to `https://registry.npmjs.org/`.
 - A published archive is public, so a package SHALL ship only content that the owner approves for public distribution.
-- The owner SHALL approve a license before the first publication.
+- A package SHALL set `license` to `MIT` and ship a `LICENSE` file that matches the repository `LICENSE`.
+- A package SHALL NOT set `repository`, `homepage` or `bugs` while the source repository is private.
+- The `LICENSE` file SHALL name the copyright holder that the owner confirms before publication.
 - Packages in the 0.x range are experimental, and a public API MAY change between releases.
 
 ## Versioning

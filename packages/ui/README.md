@@ -24,3 +24,7 @@ The package ships ES modules, TypeScript declarations and CSS Modules.
 Bundle it with a tool that loads CSS Modules.
 A Vite consumer lists the package in `ssr.noExternal` and, for tests, in `test.server.deps.inline`.
 Components style themselves with the semantic custom properties that `@soneka96/theme` generates.
+
+## License
+
+MIT. See the `LICENSE` file.
