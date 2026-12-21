@@ -7,8 +7,7 @@ on:
         branches: [main]
     workflow_dispatch:
 
-# CI audits production dependencies, runs the unit tests and builds every package.
-# Formatting, lint and type checks run locally. See specs/technical-rules/verify-commands.md.
+# CI audits production dependencies, checks code, builds packages and rehearses archive installation.
 permissions:
     contents: read
 
@@ -41,11 +40,8 @@ jobs:
             - name: Audit production dependencies
               run: npm run security:audit
 
-            - name: Run unit tests
-              run: npm run test
-
-            - name: Build packages
-              run: npm run build
+            - name: Run the complete check
+              run: npm run check
 
             - name: Rehearse publishing without registry writes
               run: node scripts/publish/rehearse-packages.ts
