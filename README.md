@@ -1,26 +1,35 @@
-# soneka-libraries
-Reusable software foundations, semantic design systems, and UI libraries for building maintainable applications
+# Soneka Libraries
 
-The repository is an npm workspace of independently versioned packages.
-See [package architecture](specs/technical-rules/architecture.md), [packaging](specs/technical-rules/packaging.md) and [contributing](CONTRIBUTING.md).
-
+Reusable software foundations, semantic design systems and React UI components for maintainable applications.
 
 ## Experimental — v0.x
 
-Soneka Libraries is an early-stage collection of reusable software foundations, design-system utilities and React components.
-Public APIs may change between releases.
-The software is provided as-is, without warranty.
+Version 0.1.0 is experimental.
+Public APIs may change between releases, and the software is provided as-is, without warranty.
 Evaluate suitability before you rely on it in production.
-The experimental status is not a stability guarantee.
-This notice is not a software license.
 
 ## Packages
 
 | Package | Capability |
 | --- | --- |
 | `@soneka/foundation` | Localization and diagnostics |
-| `@soneka/theme` | Theme contracts, style contracts, stylesheet generation, contrast checks and shared recipes CSS |
+| `@soneka/theme` | Theme contracts, stylesheet generation, contrast checks and shared recipes CSS |
 | `@soneka/ui` | React hooks and components |
+
+Install an exact version from the public npm registry:
+
+```sh
+npm install @soneka/foundation@0.1.0 --save-exact
+npm install @soneka/theme@0.1.0 --save-exact
+npm install @soneka/ui@0.1.0 --save-exact
+```
+
+Each package README lists its entry points.
+
+## Development
+
+See [development](docs/development.md) for local commands and manual npm publishing.
+Engineering standards live in [specs](specs/README.md).
 
 ## License
 
